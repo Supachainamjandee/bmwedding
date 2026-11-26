@@ -121,7 +121,7 @@
         App.el('button', { class: 'btn outline', type: 'button', style: 'padding:6px 14px', text: it.hidden ? 'แสดง' : 'ซ่อน',
           onclick: async () => { await op(it.hidden ? 'photo_unhide' : 'photo_hide'); loadPhotos(); } }),
         App.el('button', { class: 'btn outline', type: 'button', style: 'padding:6px 14px;color:#A3322F;border-color:#A3322F', text: 'ลบ',
-          onclick: async () => { if (confirm('ลบรูปนี้? ไฟล์จะไปอยู่ในถังขยะ Drive (กู้คืนได้ 30 วัน) และเครื่องนั้นจะส่งรูปใหม่ไม่ได้')) { await op('photo_delete'); loadPhotos(); } } })
+          onclick: async () => { if (confirm('ลบรูปนี้? ไฟล์จะไปอยู่ในถังขยะ Drive (กู้คืนได้ 30 วัน) และเครื่องนั้นจะส่งรูปใหม่ได้อีก 1 รูป')) { await op('photo_delete'); loadPhotos(); } } })
       ]);
       const body = App.el('div', { style: 'flex:1;min-width:0;display:flex;flex-direction:column;gap:6px' }, [
         App.el('p', { style: 'margin:0;font-weight:600', text: when }),
