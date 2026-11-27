@@ -13,6 +13,7 @@
   .s-left { position: absolute; left: 32px; top: 32px; width: 1360px; bottom: 32px; display: flex; flex-direction: column; gap: 24px; }
   .s-video { width: 1360px; height: 765px; background: #000; position: relative; border-radius: 24px; overflow: hidden; flex: 0 0 auto; }
   .s-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .s-left.nomsg .s-video { height: auto; flex: 1; } /* ข้อ 78: ไม่มีคำอวยพร -> วิดีโอขยายลงมาเต็มช่องข้อความ */
   .s-new { position: absolute; left: 24px; top: 20px; background: #E5484D; color: #fff; font-family: Mali, sans-serif; font-weight: 700; font-size: 34px; padding: 8px 26px; border-radius: 999px; }
   #empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; background: var(--bg); }
   .s-msg { flex: 1; min-height: 0; padding: 16px 28px; background: #fff; color: var(--ink); border-radius: 24px; box-sizing: border-box; }
@@ -105,6 +106,7 @@
     $('counter').textContent = 'คลิปที่ ' + pos + ' / ' + list.length; // ข้อ 77: สั้นลงให้พอดีแถบขวา
     const m = String(it.message || '').trim();
     $('msgText').textContent = m; $('msg').classList.toggle('hidden', !m);
+    document.querySelector('.s-left').classList.toggle('nomsg', !m); // ข้อ 78
     // ข้อ 51: ตัวเล่น Drive (iframe) — ใช้บน Safari · ข้อ 52/55: คลิปละ SHOW_SEC วิ นับหลังตัวเล่นโหลดเสร็จ
     clearTimeout(timer);
     const f = $('vid');
