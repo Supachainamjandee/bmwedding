@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 <style>
-  /* ข้อ 77: จอแนวนอน 1920x1080 แบบ A — ซ้าย: คลิป + คำอวยพร · ขวา: โลโก้ → รูปจากแขก → QR */
+  /* ข้อ 77: จอแนวนอน 1920x1080 แบบ A — ซ้าย: คลิป + คำอวยพร · ขวา: โลโก้ → รูปจากแขก → QR · ข้อ 81: QR อัลบั้มย้ายไปมุมวิดีโอ, แผงขวาล่าง = PromptPay */
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
   #stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; background: var(--bg); }
   .s-left { position: absolute; left: 32px; top: 32px; width: 1360px; bottom: 32px; display: flex; flex-direction: column; gap: 24px; }
@@ -29,10 +29,15 @@
   .s-photo span { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 16px; background: rgba(0,0,0,.6); color: #fff; font-size: 26px; font-weight: 600; text-align: center;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .s-pempty { flex: 1; min-height: 0; border-radius: 24px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
-  .s-foot { display: flex; align-items: center; gap: 20px; background: #fff; border-radius: 24px; padding: 14px 18px; }
-  .s-foot svg { width: 150px; height: 150px; display: block; }
-  .s-foot p { margin: 0; }
-  .s-start { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  /* ข้อ 81: แผงขวาล่าง = PromptPay ผูกข้อมือออนไลน์ (รูปตามไฟล์ที่ผู้ใช้ส่ง ไม่ครอป) */
+  .s-pay { display: flex; flex-direction: column; align-items: center; gap: 6px; background: #fff; border-radius: 24px; padding: 12px 18px 16px; flex: 0 0 auto; }
+  .s-pay img { width: 280px; height: auto; display: block; }
+  .s-pay p { margin: 0; text-align: center; font-size: 30px; line-height: 1.3; }
+  /* ข้อ 81: QR อัลบั้ม + ตัวนับ ย้ายมาไว้มุมขวาล่างของกรอบวิดีโอ */
+  .s-qr { position: absolute; right: 20px; bottom: 20px; z-index: 2; background: #fff; border-radius: 18px; padding: 12px 12px 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 4px 18px rgba(0,0,0,.35); }
+  .s-qr svg { width: 170px; height: 170px; display: block; }
+  .s-qr p { margin: 0; text-align: center; white-space: nowrap; }
+  .s-start { position: absolute; left: 32px; top: 32px; width: 1360px; height: 765px; z-index: 3; display: flex; align-items: center; justify-content: center; } /* ข้อ 83: ปุ่มเริ่มฉายอยู่กลางกรอบวิดีโอ (เดิมกลางทั้งจอ) */
 </style>
 </head>
 <body>
@@ -42,6 +47,11 @@
       <div id="empty" class="hidden">
         <img src="img/illustration.jpg" alt="" style="width:300px;height:300px;border-radius:50%;object-fit:cover;border:8px solid #fff">
         <p class="display brand" style="font-size:48px;margin:0">ฝากคำอวยพรได้ที่บูธ iPad</p>
+      </div>
+      <div class="s-qr"><!-- ข้อ 81 -->
+        <div id="qr" role="img" aria-label="QR อัลบั้มคำอวยพร"></div>
+        <p class="display brand" style="font-size:20px;line-height:1.25">สแกนดูอัลบั้ม + ส่งรูป</p>
+        <p class="muted" id="counter" style="font-size:18px;font-weight:600">คำอวยพรจากแขก</p>
       </div>
     </div>
     <div id="msg" class="s-msg hidden"><b>คำอวยพรจากคลิป</b><span id="msgText"></span></div>
@@ -54,12 +64,9 @@
       <img src="img/illustration.jpg" alt="" style="width:200px;height:200px;border-radius:50%;object-fit:cover;border:6px solid var(--bg)">
       <p class="display brand" style="font-size:30px;margin:0;line-height:1.4">ส่งรูปของคุณได้<br>ที่หน้าอัลบั้ม</p>
     </div>
-    <div class="s-foot">
-      <div id="qr" role="img" aria-label="QR อัลบั้มคำอวยพร"></div>
-      <div style="display:flex;flex-direction:column;gap:8px">
-        <p class="display brand" style="font-size:28px;line-height:1.3">สแกนดูอัลบั้ม<br>คำอวยพร + ส่งรูป</p>
-        <p class="muted" id="counter" style="font-size:24px;font-weight:600;white-space:nowrap">คำอวยพรจากแขก</p>
-      </div>
+    <div class="s-pay"><!-- ข้อ 81 -->
+      <img src="img/promptpay.png" alt="QR พร้อมเพย์ ผูกข้อมือออนไลน์" id="payImg">
+      <p class="display brand">ร่วมอวยพรบ่าวสาว<br>ผูกข้อมือออนไลน์</p>
     </div>
   </div>
   <div class="s-start" id="start">

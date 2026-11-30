@@ -60,6 +60,14 @@
     <div class="row"><b>11.00</b><span>รับประทานอาหาร</span></div>
   </section>
 
+  <!-- ข้อ 82: ร่วมอวยพรบ่าวสาว ผูกข้อมือออนไลน์ (รูปเดียวกับจอใหญ่ img/promptpay.png) -->
+  <section class="card" id="paySec" style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
+    <h2 class="brand" style="font-size:24px;line-height:1.4">ร่วมอวยพรบ่าวสาว<br>ผูกข้อมือออนไลน์</h2>
+    <img src="img/promptpay.png" alt="QR พร้อมเพย์ ผูกข้อมือออนไลน์" id="payImg" style="width:min(260px,80%);height:auto;display:block;border-radius:12px;border:1px solid #E3DCD3">
+    <a class="btn" id="paySave" href="img/promptpay.png" download="BMWedding-PromptPay.png">บันทึกรูป QR</a>
+    <p class="muted" style="margin:0;font-size:14px;line-height:1.6">บันทึกรูป (หรือกดค้างที่รูป) แล้วเปิดแอปธนาคาร<br>เลือก "สแกน" → เลือกรูปจากอัลบั้มในเครื่อง</p>
+  </section>
+
   <section class="card" style="display:flex;flex-direction:column;gap:12px">
     <h2>สถานที่</h2>
     <p style="margin:0;line-height:1.6">บ้านเลขที่ 114 หมู่ 7 ต.แม่กัวะ<br>อ.สบปราบ จ.ลำปาง</p>
@@ -93,6 +101,15 @@
     $('modalEdit').href = App.guestUrl(item.token); $('modalEdit').classList.toggle('hidden', !item.token);
     $('modal').classList.remove('hidden');
   }
+  // ข้อ 82: มือถือ — เปิดเมนูแชร์ (มี "บันทึกรูปภาพ" ลงคลังรูป) ถ้าเครื่องรองรับ ไม่งั้นใช้ลิงก์ดาวน์โหลดตามปกติ
+  let payFile = null;
+  fetch('img/promptpay.png').then(r => r.blob()).then(b => { payFile = new File([b], 'BMWedding-PromptPay.png', { type: 'image/png' }); }).catch(() => {});
+  $('paySave').addEventListener('click', e => {
+    if (payFile && navigator.canShare && navigator.canShare({ files: [payFile] })) {
+      e.preventDefault();
+      navigator.share({ files: [payFile] }).catch(() => {}); // ผู้ใช้กดยกเลิก = ไม่ต้องทำอะไร
+    }
+  });
   $('modalClose').addEventListener('click', () => { $('modalPlayer').src = 'about:blank'; $('modal').classList.add('hidden'); });
 
   async function load() {
