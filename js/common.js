@@ -9,14 +9,20 @@
   }
 
   // ส่งเป็น text/plain เพื่อไม่ให้มี CORS preflight กับ Apps Script
-  async function apiPost(body) {
-    const res = await fetch(C.API_URL, {
-      method: 'POST',
-      redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(body)
-    });
-    return res.json();
+  // ข้อ 79: timeoutMs (ไม่บังคับ) — เกินเวลาแล้วยกเลิก เพื่อไม่ให้คำขอค้างตลอดไปเมื่อเน็ตหลุด/จอดับ
+  async function apiPost(body, timeoutMs) {
+    const ctl = timeoutMs && window.AbortController ? new AbortController() : null;
+    const t = ctl ? setTimeout(() => ctl.abort(), timeoutMs) : 0;
+    try {
+      const res = await fetch(C.API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body),
+        signal: ctl ? ctl.signal : undefined
+      });
+      return await res.json();
+    } finally { if (t) clearTimeout(t); }
   }
 
   function qrSvg(text, cell) {
